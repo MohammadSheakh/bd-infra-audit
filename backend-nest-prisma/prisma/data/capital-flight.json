@@ -1,0 +1,272 @@
+[
+  {
+    "slug": "trade-misinvoicing-channel",
+    "recordType": "SECTOR_CHANNEL",
+    "displayOrder": 1,
+    "titleBn": "১. বৈদেশিক বাণিজ্য মিস-ইনভয়েসিং (Trade Misinvoicing)",
+    "titleEn": "Trade Misinvoicing (Over- & Under-Invoicing)",
+    "sector": "TRADE_MISINVOICING",
+    "estimatedAmountUsdBillion": 110.0,
+    "amountRangeLabel": "$100–$120B",
+    "estimatedAmountBdtCrore": 1320000,
+    "destinationCountry": "Singapore, UAE (Dubai), United Kingdom, Tax Havens",
+    "sourcePoolBn": "আমদানি-রপ্তানি এলসি ও বৈদেশিক মুদ্রা রিজার্ভ",
+    "channelMechanismBn": "ওভার-ইনভয়েসিং ও আন্ডার-ইনভয়েসিং",
+    "methodologySummary": "ক্যাপিটাল মেশিনারিজ আমদানিতে ১০ গুণ পর্যন্ত ওভার-ইনভয়েসিং, তৈরি পোশাক ও পণ্য রপ্তানিতে আন্ডার-ইনভয়েসিং করে অর্থ বিদেশে রেখে দেওয়া এবং ব্যাক-টু-ব্যাক এলসি কারসাজির মাধ্যমে প্রতি বছর গড়ে $৭–$৮ বিলিয়ন পাচার হয়েছে।",
+    "keyEntitiesExposed": [
+      "Power Plant Equipment Importers",
+      "Garment & Textile Export Intermediaries",
+      "Back-to-Back LC Syndicates"
+    ],
+    "sourcesCitation": [
+      "Global Financial Integrity (GFI): Illicit Financial Flows to and from Developing Countries",
+      "White Paper on State of Bangladesh Economy (2024) — Dr. Debapriya Bhattacharya Committee",
+      "Financial Times Documentary (Sep 2025): Bangladesh’s Lost Billions: Plunder in Plain Sight"
+    ],
+    "linkedProjectSlugs": [
+      "padma-multipurpose-bridge",
+      "dhaka-metro-rail-mrt-6",
+      "hsia-third-terminal",
+      "rooppur-nuclear-power-plant",
+      "karnaphuli-river-tunnel"
+    ]
+  },
+  {
+    "slug": "banking-loot-and-offshore-channel",
+    "recordType": "SECTOR_CHANNEL",
+    "displayOrder": 2,
+    "titleBn": "২. ব্যাংকিং খাত ও নিয়ন্ত্রিত ঋণ লুণ্ঠন (Banking Looting)",
+    "titleEn": "Banking Sector Looting & Offshore Diversion",
+    "sector": "BANKING_LOOT",
+    "estimatedAmountUsdBillion": 27.5,
+    "amountRangeLabel": "$25–$30B",
+    "estimatedAmountBdtCrore": 330000,
+    "destinationCountry": "Singapore, UAE (Dubai), United Kingdom",
+    "sourcePoolBn": "ব্যাংক আমানত ও খেলাপি ঋণ",
+    "channelMechanismBn": "বেনামি ঋণ, ব্যাংক দখল ও অফশোর এলসি",
+    "methodologySummary": "বেনামি কাগুজে কোম্পানি খুলে ভুয়া জামানতে ঋণ নেওয়া, গোয়েন্দা সংস্থার মাধ্যমে জোরপূর্বক ব্যাংক দখল (ইসলামী ব্যাংক, সোশ্যাল ইসলামী ব্যাংক ইত্যাদি) এবং এলসি জালিয়াতি ও অফশোর ব্যাংকিং ইউনিটের মাধ্যমে অর্থ সরানো।",
+    "keyEntitiesExposed": [
+      "S. Alam Group",
+      "Beximco Group",
+      "Crescent Group"
+    ],
+    "sourcesCitation": [
+      "White Paper on State of Bangladesh Economy (2024) — Banking Sector Findings",
+      "Bangladesh Bank / BFIU Asset Recovery Task Force Filings",
+      "Financial Times Documentary (Sep 2025): Bangladesh’s Lost Billions"
+    ],
+    "linkedProjectSlugs": [
+      "per-capita-income-growth",
+      "ldc-graduation-preparedness"
+    ]
+  },
+  {
+    "slug": "energy-capacity-charge-and-mega-projects",
+    "recordType": "SECTOR_CHANNEL",
+    "displayOrder": 3,
+    "titleBn": "৩. বিদ্যুৎ, জ্বালানি ও মেগা-অবকাঠামো (Mega-Projects & Energy)",
+    "titleEn": "Energy Capacity Charges & Mega-Infrastructure Escalation",
+    "sector": "CAPACITY_CHARGE_ENERGY",
+    "estimatedAmountUsdBillion": 40.0,
+    "amountRangeLabel": "$35–$45B",
+    "estimatedAmountBdtCrore": 480000,
+    "destinationCountry": "Singapore, Tax Havens (BVI, Jersey), UAE",
+    "sourcePoolBn": "উদ্বৃত্ত বাজেট, এডিপি ও বিদেশি ঋণ",
+    "channelMechanismBn": "ইনডেমনিটি আইন, ক্যাপাসিটি চার্জ ও ব্যয় স্ফীতি",
+    "methodologySummary": "অপ্রয়োজনীয় বিদ্যুৎকেন্দ্রের জন্য ডলারে অলস ক্যাপাসিটি চার্জ পরিশোধ, বিশেষ ইনডেমনিটি আইনের অধীনে বিনা টেন্ডারে কাজ দিয়ে বিদেশে কমিশন লেনদেন, এবং প্রকল্প ব্যয় কৃত্রিমভাবে বৃদ্ধি ও পরামর্শক বিলের মাধ্যমে অর্থ সরানো।",
+    "keyEntitiesExposed": [
+      "Summit Group",
+      "Quick Rental IPP Operators",
+      "Turnkey Mega-Project Subcontractors"
+    ],
+    "sourcesCitation": [
+      "White Paper on State of Bangladesh Economy (2024) — Energy & Infrastructure Audit",
+      "Financial Times Documentary (Sep 2025): Bangladesh’s Lost Billions",
+      "Bangladesh Bank / BFIU Cross-Border Requests to Singapore & UAE"
+    ],
+    "linkedProjectSlugs": [
+      "119-power-plants-and-capacity-charge",
+      "rooppur-nuclear-power-plant",
+      "payra-power-and-deep-sea-port",
+      "rampal-maitree-power-plant",
+      "matarbari-coal-power-and-port-channel"
+    ]
+  },
+  {
+    "slug": "public-procurement-bribery-and-tax-evasion",
+    "recordType": "SECTOR_CHANNEL",
+    "displayOrder": 4,
+    "titleBn": "৪. সরকারি কেনাকাটা, ঘুষ ও ট্যাক্স ফাঁকি (Procurement & Corruption)",
+    "titleEn": "Public Procurement Kickbacks, Bribery & Tax Evasion",
+    "sector": "MEGA_PROJECT_PROCUREMENT",
+    "estimatedAmountUsdBillion": 17.5,
+    "amountRangeLabel": "$15–$20B",
+    "estimatedAmountBdtCrore": 210000,
+    "destinationCountry": "United Kingdom (London), Canada (Toronto), Malaysia (MM2H), USA",
+    "sourcePoolBn": "সরকারি ক্রয় বাজেট ও উন্নয়ন বরাদ্দ",
+    "channelMechanismBn": "দরপত্র কমিশন, সেকেন্ড হোম ও শেল কোম্পানি",
+    "methodologySummary": "রাজনীতিবিদ ও শীর্ষ আমলাদের ক্রয় কমিশন হুন্ডি ও হাওয়ালার মাধ্যমে পাচার এবং যুক্তরাজ্য, কানাডা, মালয়েশিয়া ও দুবাইয়ে সেকেন্ড হোম ও বিলাসবহুল রিয়েল এস্টেট ক্রয়।",
+    "keyEntitiesExposed": [
+      "Saifuzzaman Chowdhury",
+      "Benazir Ahmed",
+      "Senior Procurement Bureaucrats"
+    ],
+    "sourcesCitation": [
+      "Financial Times Documentary (Sep 2025): Bangladesh’s Lost Billions",
+      "Bangladesh Bank / BFIU Asset Recovery Letters to UK & UAE",
+      "White Paper on State of Bangladesh Economy (2024)"
+    ],
+    "linkedProjectSlugs": [
+      "dhaka-elevated-expressway",
+      "dhaka-mawa-bhanga-expressway",
+      "brt-line-3-gazipur-airport",
+      "coxs-bazar-airport-expansion"
+    ]
+  },
+  {
+    "slug": "hundi-curb-market-and-digital-channels",
+    "recordType": "SECTOR_CHANNEL",
+    "displayOrder": 5,
+    "titleBn": "৫. হুন্ডি, ডিজিটাল চ্যানেল ও কার্ব মার্কেট",
+    "titleEn": "Hundi Networks, Digital Channels & Curb Market",
+    "sector": "HUNDI_CURB_DIGITAL",
+    "estimatedAmountUsdBillion": 39.0,
+    "amountRangeLabel": "$30–$40B",
+    "estimatedAmountBdtCrore": 468000,
+    "destinationCountry": "UAE (Dubai), Malaysia, Singapore, Switzerland & Tax Havens",
+    "sourcePoolBn": "প্রবাসী রেমিট্যান্স ও কার্ব ডলার মার্কেট",
+    "channelMechanismBn": "আন্তঃসীমান্ত হুন্ডি, ক্রিপ্টো ও স্বর্ণ পাচার",
+    "methodologySummary": "প্রবাসী আয়ের বিশাল অংশ আনুষ্ঠানিক ব্যাংকিং চ্যানেলের বাইরে কার্ব মার্কেটে আটকে রেখে সমমূল্যের টাকা দেশে পরিশোধ করে বিদেশে ডলার রেখে দেওয়া, ক্রিপ্টোকারেন্সি ও গোল্ড স্মাগলিং নেটওয়ার্ক পরিচালনা।",
+    "keyEntitiesExposed": [
+      "Middle East & Singapore Hundi Syndicates",
+      "Informal Curb FX Brokers",
+      "Gold & Crypto Settlement Rings"
+    ],
+    "sourcesCitation": [
+      "White Paper on State of Bangladesh Economy (2024)",
+      "Bangladesh Bank / BFIU Informal Remittance & Curb Market Reports",
+      "Global Financial Integrity (GFI) Regional Outflow Estimates"
+    ],
+    "linkedProjectSlugs": [
+      "e-passport-and-remittance-incentive",
+      "national-wage-and-labor-rights"
+    ]
+  },
+  {
+    "slug": "s-alam-islami-bank-takeover-trail",
+    "recordType": "ENTITY_DOSSIER",
+    "displayOrder": 1,
+    "titleBn": "এস আলম গ্রুপ ও ইসলামী ব্যাংক দখল ($১০+ বিলিয়ন)",
+    "titleEn": "S. Alam Group & Islami Bank Takeover Trail ($10B+)",
+    "sector": "BANKING_LOOT",
+    "estimatedAmountUsdBillion": 12.0,
+    "amountRangeLabel": "$10B+ (~৳১.২–১.৫ লাখ কোটি)",
+    "estimatedAmountBdtCrore": 144000,
+    "destinationCountry": "Singapore, UAE (Dubai)",
+    "sourcePoolBn": "ইসলামী ব্যাংক ও ৭টি দখলকৃত ব্যাংক",
+    "channelMechanismBn": "জোরপূর্বক বোর্ড দখল, ভুয়া ঋণ ও সিঙ্গাপুর হোল্ডিংস",
+    "methodologySummary": "ইসলামী ব্যাংক ও আরও ৬টি বেসরকারি ব্যাংকের নিয়ন্ত্রণ নিয়ে ভুয়া কাগুজে প্রতিষ্ঠানের নামে প্রায় ১.২–১.৫ লাখ কোটি টাকা ঋণ বের করে এলসি ও অফশোর চ্যানেলে সিঙ্গাপুর ও দুবাইয়ে স্থানান্তর।",
+    "keyEntitiesExposed": [
+      "S. Alam Group",
+      "Islami Bank Bangladesh PLC",
+      "Social Islami Bank PLC"
+    ],
+    "sourcesCitation": [
+      "Financial Times Documentary (Sep 2025): Bangladesh’s Lost Billions",
+      "White Paper Committee Report (2024) — Banking Looting Chapter",
+      "Bangladesh Bank / BFIU Asset Recovery Task Force Filings"
+    ],
+    "linkedProjectSlugs": [
+      "per-capita-income-growth",
+      "ldc-graduation-preparedness"
+    ]
+  },
+  {
+    "slug": "saifuzzaman-london-property-empire",
+    "recordType": "ENTITY_DOSSIER",
+    "displayOrder": 2,
+    "titleBn": "সাইফুজ্জামান চৌধুরীর লন্ডনের সাম্রাজ্য (৩৫০+ প্রপার্টি)",
+    "titleEn": "Saifuzzaman Chowdhury London Real Estate Empire (350+ Properties)",
+    "sector": "MEGA_PROJECT_PROCUREMENT",
+    "estimatedAmountUsdBillion": 1.5,
+    "amountRangeLabel": "$1.5B+ (৩৫০+ যুক্তরাজ্য প্রপার্টি)",
+    "estimatedAmountBdtCrore": 18000,
+    "destinationCountry": "United Kingdom (London), UAE (Dubai), USA",
+    "sourcePoolBn": "রাজনৈতিক ক্ষমতা, কমিশন ও অফশোর অর্থ",
+    "channelMechanismBn": "অফশোর ট্রাস্ট, শেল কোম্পানি ও লাক্সারি রিয়েল এস্টেট",
+    "methodologySummary": "যুক্তরাজ্যের কোম্পানি হাউস ও ভূমি রেজিস্ট্রি নথি অনুযায়ী লন্ডন ও ব্রিটেনজুড়ে ৩৫০টির বেশি বিলাসবহুল বাড়ি ও অ্যাপার্টমেন্ট ক্রয়, যেগুলোর অর্থায়ন বাংলাদেশ ব্যাংকের অনুমোদিত বৈদেশিক মুদ্রা সীমার বাইরে ছিল।",
+    "keyEntitiesExposed": [
+      "Saifuzzaman Chowdhury",
+      "UK & Offshore Property Holding Companies"
+    ],
+    "sourcesCitation": [
+      "Financial Times Documentary (Sep 2025): Bangladesh’s Lost Billions: Plunder in Plain Sight",
+      "Bangladesh Bank / BFIU Asset Freeze & Mutual Legal Assistance Requests to UK"
+    ],
+    "linkedProjectSlugs": [
+      "dhaka-elevated-expressway",
+      "coxs-bazar-airport-expansion"
+    ]
+  },
+  {
+    "slug": "capacity-charge-and-summit-singapore-trail",
+    "recordType": "ENTITY_DOSSIER",
+    "displayOrder": 3,
+    "titleBn": "ক্যাপাসিটি চার্জ ও সামিটের সিঙ্গাপুর ট্রেইল",
+    "titleEn": "Capacity Charges & Summit Group Singapore Capital Trail",
+    "sector": "CAPACITY_CHARGE_ENERGY",
+    "estimatedAmountUsdBillion": 9.0,
+    "amountRangeLabel": "$9B+ (৳১ লাখ কোটি+ ক্যাপাসিটি চার্জ)",
+    "estimatedAmountBdtCrore": 108000,
+    "destinationCountry": "Singapore",
+    "sourcePoolBn": "বিদ্যুৎ খাতের ভর্তুকি ও ডলার পেমেন্ট",
+    "channelMechanismBn": "বিনা টেন্ডারে চুক্তি, ডলার ক্যাপাসিটি চার্জ ও সিঙ্গাপুর হোল্ডিং",
+    "methodologySummary": "বিদ্যুৎ ও জ্বালানির দ্রুত সরবরাহ বৃদ্ধি (বিশেষ বিধান) আইন ২০১০-এর অধীনে উন্মুক্ত দরপত্র ছাড়া চুক্তি, অলস বসিয়ে রেখে ডলারে ক্যাপাসিটি চার্জ আদায় এবং সিঙ্গাপুরভিত্তিক হোল্ডিং কাঠামোর মাধ্যমে মূলধন স্থানান্তর।",
+    "keyEntitiesExposed": [
+      "Summit Group",
+      "Independent Power Producers (IPPs)",
+      "Quick Rental Contractors"
+    ],
+    "sourcesCitation": [
+      "White Paper on State of Bangladesh Economy (2024) — Energy Sector Audit",
+      "Financial Times Documentary (Sep 2025)",
+      "BFIU Correspondence with Singapore Authorities"
+    ],
+    "linkedProjectSlugs": [
+      "119-power-plants-and-capacity-charge",
+      "payra-power-and-deep-sea-port",
+      "rampal-maitree-power-plant",
+      "matarbari-coal-power-and-port-channel"
+    ]
+  },
+  {
+    "slug": "annual-trade-misinvoicing-gfi-trail",
+    "recordType": "ENTITY_DOSSIER",
+    "displayOrder": 4,
+    "titleBn": "ট্রেড মিস-ইনভয়েসিং (প্রতি বছর $৭–৮ বিলিয়নের আমদানি-রপ্তানি ফাঁকি)",
+    "titleEn": "Annual Trade Misinvoicing ($7–8B/yr Import-Export Gap)",
+    "sector": "TRADE_MISINVOICING",
+    "estimatedAmountUsdBillion": 7.5,
+    "amountRangeLabel": "$7–$8B / বছর",
+    "estimatedAmountBdtCrore": 90000,
+    "destinationCountry": "Singapore, UAE (Dubai), Switzerland, BVI",
+    "sourcePoolBn": "মেগা প্রকল্পের যন্ত্রপাতি আমদানি ও আরএমজি রপ্তানি",
+    "channelMechanismBn": "ক্যাপিটাল মেশিনারিজ ওভার-ইনভয়েসিং ও আন্ডার-ইনভয়েসিং",
+    "methodologySummary": "গ্লোবাল ফাইন্যান্সিয়াল ইন্টিগ্রিটির (GFI) কমার্শিয়াল ট্রেড ডেটা বিশ্লেষণে প্রতি বছর আমদানি চালানে বাড়তি মূল্য ও রপ্তানি চালানে কম মূল্য দেখিয়ে গড়ে $৭ থেকে $৮ বিলিয়ন ডলার সমপরিমাণ অর্থ বিদেশে পাচারের প্রমাণ মিলেছে।",
+    "keyEntitiesExposed": [
+      "Capital Machinery Import Intermediaries",
+      "Under-Invoiced Export Shell Buyers"
+    ],
+    "sourcesCitation": [
+      "Global Financial Integrity (GFI): Illicit Financial Flows to and from Developing Countries",
+      "White Paper on State of Bangladesh Economy (2024)"
+    ],
+    "linkedProjectSlugs": [
+      "rooppur-nuclear-power-plant",
+      "padma-multipurpose-bridge",
+      "dhaka-metro-rail-mrt-6",
+      "karnaphuli-river-tunnel"
+    ]
+  }
+]
+

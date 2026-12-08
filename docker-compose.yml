@@ -1,0 +1,139 @@
+name: bd-infra-audit
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: bd-infra-audit-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    ports:
+      - "${REDIS_BIND_IP:-127.0.0.1}:${REDIS_PORT:-6380}:6379"
+    volumes:
+      - bd_infra_audit_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      bd-infra-audit-network:
+        aliases:
+          - redis
+
+  backend:
+    build:
+      context: ./backend-nest-prisma
+      dockerfile: Dockerfile
+    container_name: bd-infra-audit-backend
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "${BACKEND_BIND_IP:-127.0.0.1}:${BACKEND_PORT:-4003}:4003"
+    environment:
+      NODE_ENV: production
+      PORT: "4003"
+      API_PREFIX: api/v1
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in .env}
+      DIRECT_URL: ${DIRECT_URL:-${DATABASE_URL}}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?Set JWT_ACCESS_SECRET in .env}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?Set JWT_REFRESH_SECRET in .env}
+      JWT_ACCESS_EXPIRY: ${JWT_ACCESS_EXPIRY:-30d}
+      JWT_REFRESH_EXPIRY: ${JWT_REFRESH_EXPIRY:-90d}
+      CUSTOMER_WEB_URL: ${CUSTOMER_WEB_URL:-https://bd.sheakh.qzz.io,http://localhost:3006}
+      ADMIN_WEB_URL: ${ADMIN_WEB_URL:-https://bd.sheakh.qzz.io,http://localhost:3006}
+      ADMIN_NAME: ${ADMIN_NAME:-Lead Audit Commissioner}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@infraaudit.bd}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-AdminPass123!}
+      RUN_MIGRATIONS: ${RUN_MIGRATIONS:-false}
+      TZ: ${TZ:-Asia/Dhaka}
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:4003/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    networks:
+      bd-infra-audit-network:
+        aliases:
+          - backend
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://apibd.sheakh.qzz.io/api/v1}
+        NEXT_PUBLIC_WS_URL: ${NEXT_PUBLIC_WS_URL:-https://apibd.sheakh.qzz.io}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://bd.sheakh.qzz.io}
+    container_name: bd-infra-audit-frontend
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    ports:
+      - "${FRONTEND_BIND_IP:-127.0.0.1}:${FRONTEND_PORT:-3006}:3006"
+    environment:
+      NODE_ENV: production
+      PORT: "3006"
+      HOSTNAME: "0.0.0.0"
+      INTERNAL_API_URL: http://backend:4003
+      NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-https://apibd.sheakh.qzz.io/api/v1}
+      NEXT_PUBLIC_WS_URL: ${NEXT_PUBLIC_WS_URL:-https://apibd.sheakh.qzz.io}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://bd.sheakh.qzz.io}
+      TZ: ${TZ:-Asia/Dhaka}
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3006/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      bd-infra-audit-network:
+        aliases:
+          - frontend
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: bd-infra-audit-cloudflared
+    restart: unless-stopped
+    command: tunnel --no-autoupdate --protocol http2 run --token ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    env_file:
+      - path: .env
+        required: false
+    depends_on:
+      frontend:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    networks:
+      - bd-infra-audit-network
+
+volumes:
+  bd_infra_audit_redisdata:
+
+networks:
+  bd-infra-audit-network:
+    name: bd-infra-audit-network
+    driver: bridge

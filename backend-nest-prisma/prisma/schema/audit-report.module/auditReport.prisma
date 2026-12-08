@@ -1,0 +1,213 @@
+enum EvidenceGrade {
+  A
+  B
+  C
+  D
+}
+
+enum AuditCategory {
+  MEGA_TRANSPORT
+  ENERGY_POWER
+  PORT_LOGISTICS
+  SOCIAL_SAFETY
+  EDUCATION_HEALTH
+  GOVERNANCE_LEGAL
+  SOVEREIGN_MACRO
+}
+
+enum YoutubeSuggestionStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model AuditProject {
+  id                  String              @id @default(uuid()) @db.Uuid
+  projectNumber       Int                 @unique
+  slug                String              @unique
+  titleBn             String              @db.VarChar(255)
+  titleEn             String              @db.VarChar(255)
+  category            AuditCategory
+  executiveSummary    String              @db.Text
+  brutalVerdict       String              @db.Text
+  overallGrade        EvidenceGrade       @default(B)
+  
+  originalCostBdt     Decimal             @db.Decimal(15, 2)
+  revisedCostBdt      Decimal             @db.Decimal(15, 2)
+  costIncreasePct     Decimal             @db.Decimal(6, 2)
+  delayYears          Decimal             @db.Decimal(4, 1)
+  
+  matrixDimensions    AuditDimension[]
+  narratives          AuditNarrative[]
+  evidenceSources     AuditSourceRecord[]
+  
+  realUpvotes         Int                 @default(0)
+  realDownvotes       Int                 @default(0)
+  adminUpvoteOffset   Int                 @default(0)
+  adminDownOffset     Int                 @default(0)
+  viewCount           Int                 @default(0)
+  isVoteCountHidden   Boolean             @default(false)
+  isCommentsLocked    Boolean             @default(false)
+  isFeatured          Boolean             @default(false)
+  
+  isDeleted           Boolean             @default(false)
+  createdAt           DateTime            @default(now())
+  updatedAt           DateTime            @updatedAt
+
+  votes               AuditVote[]
+  comments            AuditComment[]
+  youtubeVideos       AuditYoutubeVideo[]
+  capitalFlightLinks  CapitalFlightRecord[] @relation("ProjectCapitalFlightLinks")
+
+  @@index([category, isDeleted])
+  @@index([projectNumber])
+  @@map("audit_projects")
+}
+
+model AuditDimension {
+  id          String        @id @default(uuid()) @db.Uuid
+  projectId   String        @db.Uuid
+  index       Int
+  topic       String        @db.VarChar(255)
+  findings    String        @db.Text
+  grade       EvidenceGrade @default(B)
+  
+  project     AuditProject  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, index])
+  @@map("audit_dimensions")
+}
+
+model AuditNarrative {
+  id          String       @id @default(uuid()) @db.Uuid
+  projectId   String       @db.Uuid
+  code        String       @db.VarChar(10)
+  heading     String       @db.VarChar(255)
+  body        String       @db.Text
+
+  project     AuditProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@unique([projectId, code])
+  @@map("audit_narratives")
+}
+
+model AuditSourceRecord {
+  id          String       @id @default(uuid()) @db.Uuid
+  projectId   String       @db.Uuid
+  citation    String       @db.Text
+
+  project     AuditProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@map("audit_source_records")
+}
+
+model AuditVote {
+  id          String        @id @default(uuid()) @db.Uuid
+  projectId   String        @db.Uuid
+  userId      String
+  isUpvote    Boolean
+  userIp      String?       @db.VarChar(64)
+  userAgent   String?       @db.VarChar(255)
+  
+  project     AuditProject  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@unique([projectId, userId])
+  @@index([projectId, isUpvote])
+  @@map("audit_votes")
+}
+
+enum AuditCommentCategory {
+  TECHNICAL_ENGINEERING
+  FINANCIAL_AUDIT
+  ENVIRONMENT_CLIMATE
+  GOVERNANCE_POLITICAL
+}
+
+model AuditComment {
+  id          String               @id @default(uuid()) @db.Uuid
+  projectId   String               @db.Uuid
+  userId      String
+  userName    String               @db.VarChar(128)
+  userRole    String               @default("CITIZEN")
+  category    AuditCommentCategory
+  content     String               @db.Text
+  upvotes     Int                  @default(0)
+  isFlagged   Boolean              @default(false)
+  isPinned    Boolean              @default(false)
+  isApproved  Boolean              @default(true)
+  isDeleted   Boolean              @default(false)
+  
+  project     AuditProject         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  @@index([projectId, category, isDeleted])
+  @@map("audit_comments")
+}
+
+model AuditYoutubeVideo {
+  id              String                  @id @default(uuid()) @db.Uuid
+  projectId       String                  @db.Uuid
+  submittedById   String
+  submitterName   String                  @db.VarChar(128)
+  youtubeUrl      String                  @db.VarChar(500)
+  youtubeVideoId  String                  @db.VarChar(32)
+  title           String                  @db.VarChar(255)
+  description     String?                 @db.Text
+  status          YoutubeSuggestionStatus @default(PENDING)
+  reviewedById    String?
+  reviewedAt      DateTime?
+  rejectionReason String?                 @db.VarChar(500)
+  isDeleted       Boolean                 @default(false)
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
+
+  project         AuditProject            @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, status, isDeleted])
+  @@index([status, createdAt])
+  @@map("audit_youtube_videos")
+}
+
+enum MoneyLaunderingSector {
+  TRADE_MISINVOICING
+  BANKING_LOOT
+  CAPACITY_CHARGE_ENERGY
+  MEGA_PROJECT_PROCUREMENT
+  HUNDI_CURB_DIGITAL
+}
+
+enum CapitalFlightRecordType {
+  SECTOR_CHANNEL
+  ENTITY_DOSSIER
+}
+
+model CapitalFlightRecord {
+  id                        String                  @id @default(uuid()) @db.Uuid
+  slug                      String                  @unique
+  recordType                CapitalFlightRecordType @default(ENTITY_DOSSIER)
+  titleBn                   String                  @db.VarChar(255)
+  titleEn                   String                  @db.VarChar(255)
+  sector                    MoneyLaunderingSector
+  estimatedAmountUsdBillion Float
+  amountRangeLabel          String?                 @db.VarChar(64)
+  estimatedAmountBdtCrore   Float
+  destinationCountry        String                  @db.VarChar(180)
+  sourcePoolBn              String?                 @db.VarChar(180)
+  channelMechanismBn        String?                 @db.VarChar(180)
+  methodologySummary        String                  @db.Text
+  keyEntitiesExposed        String[]                @default([])
+  sourcesCitation           String[]                @default([])
+  displayOrder              Int                     @default(1)
+  isDeleted                 Boolean                 @default(false)
+  createdAt                 DateTime                @default(now())
+  updatedAt                 DateTime                @updatedAt
+
+  linkedProjects            AuditProject[]          @relation("ProjectCapitalFlightLinks")
+
+  @@index([sector, recordType, isDeleted])
+  @@index([displayOrder])
+  @@map("capital_flight_records")
+}
